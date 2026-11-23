@@ -1,0 +1,7 @@
+# layers.drc - list every layer/datatype in the GDS with its density
+source($in_gds)
+total = extent.area
+layers.each do |li|
+  a = input(li.layer, li.datatype).merged.area
+  puts "#{li.layer}/#{li.datatype}: #{(a / total * 100).round(1)} %"
+end

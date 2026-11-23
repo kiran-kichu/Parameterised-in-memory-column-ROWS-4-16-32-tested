@@ -1,0 +1,7 @@
+# density.lydrc - print metal density per layer (IHP SG13G2)
+source($in_gds)
+total = extent.area
+{ "Metal2" => 10, "Metal3" => 30, "Metal4" => 50 }.each do |name, lay|
+  metal = (input(lay, 0) + input(lay, 22)).merged.area
+  puts "#{name}: #{(metal / total * 100).round(1)} %   (allowed 35 .. 60 %)"
+end
