@@ -1,0 +1,19 @@
+04-Dec-2026 17:50:10 | INFO    | Your Klayout version is: KLayout 0.30.13 (required >= 0.30.5)
+04-Dec-2026 17:50:10 | INFO    | Running SG13G2 LVS checks on design /home/kiran/OpenROAD-flow-scripts/flow/results/ihp-sg13g2/cim_mvm/base/6_final.gds on cell cim_mvm
+04-Dec-2026 17:50:39 | INFO    | ==============================================================================
+04-Dec-2026 17:50:39 | INFO    | Important Summary
+04-Dec-2026 17:50:39 | INFO    | +------------------+--------------------------------------------------------------+
+04-Dec-2026 17:50:39 | INFO    | | Status           | FAIL                                                         |
+04-Dec-2026 17:50:39 | INFO    | | Mode             | COMPARE                                                      |
+04-Dec-2026 17:50:39 | INFO    | | Outcome          | Comparison mode: FAIL (netlists do not match).               |
+04-Dec-2026 17:50:39 | INFO    | | Layout           | 6_final.gds                                                  |
+04-Dec-2026 17:50:39 | INFO    | | Top Cell         | cim_mvm                                                      |
+04-Dec-2026 17:50:39 | INFO    | | Results Dir      | /home/kiran/smacd-imc/signoff/lvs_run                        |
+04-Dec-2026 17:50:39 | INFO    | | Warnings         | 0                                                            |
+04-Dec-2026 17:50:39 | INFO    | | Errors           | 2                                                            |
+04-Dec-2026 17:50:39 | INFO    | | Run Time (s)     | 28.646                                                       |
+04-Dec-2026 17:50:39 | INFO    | +------------------+--------------------------------------------------------------+
+04-Dec-2026 17:50:39 | ERROR   | Key errors:
+04-Dec-2026 17:50:39 | ERROR   |   - 2026-12-04 17:48:06 +0100: Memory Usage (411548K) : ERROR : Netlists don't match
+04-Dec-2026 17:50:39 | ERROR   |   - 2026-12-04 17:50:37 +0100: Memory Usage (409700K) : ERROR : Netlists don't match
+04-Dec-2026 17:50:39 | INFO    | ==============================================================================
