@@ -5,7 +5,9 @@
 //   0x0010_0000  SPI flash (program; CPU starts here)
 //   0x0200_0004  UART divider   0x0200_0008  UART data
 //   0x0300_0000  CIM macro letterboxes
-`define PICOSOC_MEM sram_wrap
+// PicoSoC is told to use sram_wrap as its RAM with the define
+// PICOSOC_MEM=sram_wrap on the tool command line (iverilog -D, ORFS VERILOG_DEFINES),
+// because picosoc.v is read BEFORE this file and checks the define there.
 
 module chip_core (
   input  clk,
