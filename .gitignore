@@ -3,3 +3,9 @@ signoff/lvs_run/*.lvsdb
 signoff/lvs_run/*.cir
 fw_chip/firmware.*
 simchip
+*.vcd
+sim*
+!simulation/
+fw*/firmware.*
+signoff/lvs_run/*.lvsdb
+signoff/lvs_run/*.cir
