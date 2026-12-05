@@ -11,14 +11,15 @@ export VERILOG_DEFINES = -DPICOSOC_MEM=sram_wrap
 export SDC_FILE = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.sdc
 
 SRAM = RM_IHPSG13_1P_512x64_c2_bm_bist
+SRAM_LIB = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/lib
 export ADDITIONAL_LEFS += $(PLATFORM_DIR)/lef/$(SRAM).lef \
                           $(PLATFORM_DIR)/lef/sg13g2_io.lef \
                           $(PLATFORM_DIR)/lef/bondpad_70x70.lef
-export ADDITIONAL_LIBS += $(PLATFORM_DIR)/lib/$(SRAM)_typ_1p20V_25C.lib \
+export ADDITIONAL_LIBS += $(SRAM_LIB)/$(SRAM)_typ_1p20V_25C.lib \
                           $(PLATFORM_DIR)/lib/sg13g2_io_typ_1p2V_3p3V_25C.lib
-export ADDITIONAL_SLOW_LIBS += $(PLATFORM_DIR)/lib/$(SRAM)_slow_1p08V_125C.lib \
+export ADDITIONAL_SLOW_LIBS += $(SRAM_LIB)/$(SRAM)_slow_1p08V_125C.lib \
                                $(PLATFORM_DIR)/lib/sg13g2_io_slow_1p08V_3p0V_125C.lib
-export ADDITIONAL_FAST_LIBS += $(PLATFORM_DIR)/lib/$(SRAM)_fast_1p32V_m55C.lib \
+export ADDITIONAL_FAST_LIBS += $(SRAM_LIB)/$(SRAM)_fast_1p32V_m55C.lib \
                                $(PLATFORM_DIR)/lib/sg13g2_io_fast_1p32V_3p6V_m40C.lib
 export ADDITIONAL_GDS += $(PLATFORM_DIR)/gds/$(SRAM).gds \
                          $(PLATFORM_DIR)/gds/sg13g2_io.gds
@@ -42,7 +43,7 @@ export TNS_END_PERCENT    = 100
 export CORNERS            = slow fast
 
 # ihp-sg13g2 reads typical-corner macro libs from ADDITIONAL_TYP_LIBS (into LIB_FILES for yosys)
-export ADDITIONAL_TYP_LIBS += $(PLATFORM_DIR)/lib/$(SRAM)_typ_1p20V_25C.lib
+export ADDITIONAL_TYP_LIBS += $(SRAM_LIB)/$(SRAM)_typ_1p20V_25C.lib
 
 # never let synthesis/repair use pad cells or the SRAM as logic (they look like buffers)
 export DONT_USE_CELLS += sg13g2_IOPad* RM_IHPSG13*
