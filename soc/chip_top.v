@@ -17,26 +17,26 @@ module chip_top (
   wire [3:0] f_oe, f_do, f_di;
 
   // input pads: outside -> core
-  sg13g2_IOPadIn pad_clk     (.pad(clk_PAD),     .p2c(clk));
-  sg13g2_IOPadIn pad_rst_n   (.pad(rst_n_PAD),   .p2c(rst_n));
-  sg13g2_IOPadIn pad_uart_rx (.pad(uart_rx_PAD), .p2c(uart_rx));
+  sg13g2_IOPadIn sg13g2_IOPad_clk     (.pad(clk_PAD),     .p2c(clk));
+  sg13g2_IOPadIn sg13g2_IOPad_rst_n   (.pad(rst_n_PAD),   .p2c(rst_n));
+  sg13g2_IOPadIn sg13g2_IOPad_uart_rx (.pad(uart_rx_PAD), .p2c(uart_rx));
 
   // output pads: core -> outside
-  sg13g2_IOPadOut4mA pad_uart_tx   (.pad(uart_tx_PAD),   .c2p(uart_tx));
-  sg13g2_IOPadOut4mA pad_flash_csb (.pad(flash_csb_PAD), .c2p(flash_csb));
-  sg13g2_IOPadOut4mA pad_flash_clk (.pad(flash_clk_PAD), .c2p(flash_clk));
+  sg13g2_IOPadOut4mA sg13g2_IOPad_uart_tx   (.pad(uart_tx_PAD),   .c2p(uart_tx));
+  sg13g2_IOPadOut4mA sg13g2_IOPad_flash_csb (.pad(flash_csb_PAD), .c2p(flash_csb));
+  sg13g2_IOPadOut4mA sg13g2_IOPad_flash_clk (.pad(flash_clk_PAD), .c2p(flash_clk));
 
   // bidirectional pads: flash data
-  sg13g2_IOPadInOut4mA pad_flash_io0 (.pad(flash_io0_PAD), .c2p(f_do[0]), .c2p_en(f_oe[0]), .p2c(f_di[0]));
-  sg13g2_IOPadInOut4mA pad_flash_io1 (.pad(flash_io1_PAD), .c2p(f_do[1]), .c2p_en(f_oe[1]), .p2c(f_di[1]));
-  sg13g2_IOPadInOut4mA pad_flash_io2 (.pad(flash_io2_PAD), .c2p(f_do[2]), .c2p_en(f_oe[2]), .p2c(f_di[2]));
-  sg13g2_IOPadInOut4mA pad_flash_io3 (.pad(flash_io3_PAD), .c2p(f_do[3]), .c2p_en(f_oe[3]), .p2c(f_di[3]));
+  sg13g2_IOPadInOut4mA sg13g2_IOPad_flash_io0 (.pad(flash_io0_PAD), .c2p(f_do[0]), .c2p_en(f_oe[0]), .p2c(f_di[0]));
+  sg13g2_IOPadInOut4mA sg13g2_IOPad_flash_io1 (.pad(flash_io1_PAD), .c2p(f_do[1]), .c2p_en(f_oe[1]), .p2c(f_di[1]));
+  sg13g2_IOPadInOut4mA sg13g2_IOPad_flash_io2 (.pad(flash_io2_PAD), .c2p(f_do[2]), .c2p_en(f_oe[2]), .p2c(f_di[2]));
+  sg13g2_IOPadInOut4mA sg13g2_IOPad_flash_io3 (.pad(flash_io3_PAD), .c2p(f_do[3]), .c2p_en(f_oe[3]), .p2c(f_di[3]));
 
   // power pads
-  (* keep *) sg13g2_IOPadVdd   pad_vdd   ();
-  (* keep *) sg13g2_IOPadVss   pad_vss   ();
-  (* keep *) sg13g2_IOPadIOVdd pad_iovdd ();
-  (* keep *) sg13g2_IOPadIOVss pad_iovss ();
+  (* keep *) sg13g2_IOPadVdd   sg13g2_IOPad_vdd   ();
+  (* keep *) sg13g2_IOPadVss   sg13g2_IOPad_vss   ();
+  (* keep *) sg13g2_IOPadIOVdd sg13g2_IOPad_iovdd ();
+  (* keep *) sg13g2_IOPadIOVss sg13g2_IOPad_iovss ();
 
   // the core from stage A, unchanged
   chip_core core (
