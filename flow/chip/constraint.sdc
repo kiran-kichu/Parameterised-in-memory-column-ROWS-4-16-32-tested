@@ -1,7 +1,7 @@
 current_design chip_top
 set_units -time ns -resistance kOhm -capacitance pF -voltage V -current uA
 
-set clk_period 20.0
+set clk_period 25.0
 
 set_ideal_network [get_pins sg13g2_IOPad_clk/p2c]
 create_clock [get_pins sg13g2_IOPad_clk/p2c] -name clk_core -period $clk_period
@@ -9,7 +9,7 @@ create_clock -name vclk -period $clk_period
 set_clock_uncertainty 0.15 [get_clocks clk_core]
 set_clock_transition  0.25 [get_clocks clk_core]
 
-set io_delay [expr {$clk_period * 0.2}]
+set io_delay 4.0
 
 set_driving_cell -lib_cell sg13g2_IOPadIn -pin pad [get_ports clk_PAD]
 
