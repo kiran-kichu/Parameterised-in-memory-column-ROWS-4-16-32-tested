@@ -47,3 +47,6 @@ export ADDITIONAL_TYP_LIBS += $(SRAM_LIB)/$(SRAM)_typ_1p20V_25C.lib
 
 # never let synthesis/repair use pad cells or the SRAM as logic (they look like buffers)
 export DONT_USE_CELLS += sg13g2_IOPad* RM_IHPSG13*
+
+# fix hold with 0.1 ns extra margin (SRAM data-input hold at the fast corner)
+export HOLD_SLACK_MARGIN = 0.1
