@@ -9,3 +9,4 @@ sim*
 fw*/firmware.*
 signoff/lvs_run/*.lvsdb
 signoff/lvs_run/*.cir
+signoff/drc_chip/
