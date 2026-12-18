@@ -1,0 +1,3 @@
+* bondpad_70x70 - pure metal bond pad, no devices; one pin "pad" (from its LEF)
+.SUBCKT bondpad_70x70 pad
+.ENDS

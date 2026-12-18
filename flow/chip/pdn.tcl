@@ -10,8 +10,12 @@ set_voltage_domain -name {CORE} -power {VDD} -ground {VSS}
 define_pdn_grid -name {grid} -voltage_domains {CORE} -pins {TopMetal1 TopMetal2}
 add_pdn_stripe -grid {grid} -layer {Metal1} -width {0.44} -pitch {7.56} -offset {0} \
   -followpins -extend_to_core_ring
+# VSS ring: connects to the pads on TopMetal1, where vss is the band nearest the core
 add_pdn_ring -grid {grid} -layers {Metal5 TopMetal1} -widths {8.0} -spacings {5.0} \
-  -core_offsets {4.5} -connect_to_pads
+  -core_offsets {4.5} -nets {VSS} -connect_to_pads -connect_to_pad_layers {TopMetal1}
+# VDD ring (outside the VSS ring): connects on TopMetal2, which has a vdd band but no vss band
+add_pdn_ring -grid {grid} -layers {TopMetal1 TopMetal2} -widths {8.0} -spacings {5.0} \
+  -core_offsets {17.5} -nets {VDD} -connect_to_pads -connect_to_pad_layers {TopMetal2}
 add_pdn_stripe -grid {grid} -layer {TopMetal1} -width {4.0} -pitch {60.0} -offset {10.0} \
   -extend_to_core_ring
 add_pdn_stripe -grid {grid} -layer {TopMetal2} -width {4.0} -pitch {60.0} -offset {10.0} \
